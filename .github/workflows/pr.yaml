@@ -18,10 +18,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: ${{ matrix.go-version }}
-      # You can test your matrix by printing the current Go version
-      - name: Display Go version
-        run: go version
-      - name: Run tests
+      - name: Run vet
         run: go vet ./...
 
   test:
@@ -36,9 +33,6 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: ${{ matrix.go-version }}
-      # You can test your matrix by printing the current Go version
-      - name: Display Go version
-        run: go version
       - name: Run tests
         run: go test ./...
 
@@ -54,8 +48,5 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: ${{ matrix.go-version }}
-      # You can test your matrix by printing the current Go version
-      - name: Display Go version
-        run: go version
-      - name: Run tests
+      - name: Run build
         run: CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o minima .
