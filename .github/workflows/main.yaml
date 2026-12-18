@@ -15,8 +15,8 @@ concurrency:
 
 env:
   IMAGE_NAME: minima
-  # The moving v1 tag is what production pulls: only master may move it.
-  IMAGE_TAGS: ${{ github.ref == 'refs/heads/master' && format('v1 {0}', github.sha) || github.sha }}
+  # The moving v1 tag is what production pulls: only main may move it.
+  IMAGE_TAGS: ${{ github.ref == 'refs/heads/main' && format('v1 {0}', github.sha) || github.sha }}
   IMAGE_REGISTRY: ghcr.io/${{ github.repository_owner }}
   REGISTRY_USER: ${{ github.actor }}
   REGISTRY_PASSWORD: ${{ github.token }}
@@ -64,5 +64,7 @@ jobs:
             --disable-content-trust
 
       - name: Echo outputs
+        env:
+          PUSH_OUTPUTS: ${{ toJSON(steps.push.outputs) }}
         run: |
-          echo "${{ toJSON(steps.push.outputs) }}"
+          printf '%s\n' "$PUSH_OUTPUTS"
