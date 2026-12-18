@@ -40,7 +40,9 @@ jobs:
             ./Dockerfile
 
       - name: Export image for scanning
-        run: buildah push "${{ env.IMAGE_NAME }}:${{ github.sha }}" oci-archive:image.tar
+        # Trivy reads a tarball only in docker-archive format (manifest.json);
+        # an OCI image it accepts only as an unpacked layout directory.
+        run: buildah push "${{ env.IMAGE_NAME }}:${{ github.sha }}" docker-archive:image.tar
 
       - name: Scan image for vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
